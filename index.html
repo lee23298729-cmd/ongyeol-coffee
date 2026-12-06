@@ -59,7 +59,7 @@ p{margin:0}
 .hero h1 .ch.on{visibility:visible}
 .hero h1 .cur{display:inline-block;width:3px;height:.9em;margin-left:4px;background:#fff;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero img{animation:none}.hero h1 .ch{visibility:visible}.hero h1 .cur{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .split .ph{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--card)}
 .split .ph img{width:100%;height:100%;object-fit:cover}
@@ -285,7 +285,7 @@ const beans=[
 const gal=[["s-interior.jpg","오후 햇살이 깊게 들어오는 메인 홀"],["s-bar.jpg","바리스타와 마주 앉는 원목 바 좌석"],["s-window.jpg","혼자 머물기 좋은 창가 자리"],["s-beans.jpg","매장 한편의 원두 판매 선반"],["s-cup.jpg","한 잔씩 내리는 핸드드립 바"]];
 const hours=[["월요일","08:00 - 21:00"],["화요일","08:00 - 18:00"],["수요일","08:00 - 21:00"],["목요일","08:00 - 21:00"],["금요일","08:00 - 22:00"],["토요일","10:00 - 22:00"],["일요일","10:00 - 21:00"]];
 const $=id=>document.getElementById(id);
-{const h=document.querySelector(".hero h1");const cs=[];[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement("span");s.className="ch";s.setAttribute("aria-hidden","true");s.textContent=c;cs.push(s);f.appendChild(s)});n.replaceWith(f)});const cur=document.createElement("span");cur.className="cur";cur.setAttribute("aria-hidden","true");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){cs.forEach(s=>s.classList.add("on"))}else{h.insertBefore(cur,cs[0]);let i=0;const tick=()=>{const s=cs[i++];s.classList.add("on");s.after(cur);if(i<cs.length)setTimeout(tick,s.textContent===","?420:170);else setTimeout(()=>cur.remove(),2600)};setTimeout(tick,700)}}
+{const h=document.querySelector(".hero h1");const cs=[];[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement("span");s.className="ch";s.setAttribute("aria-hidden","true");s.textContent=c;cs.push(s);f.appendChild(s)});n.replaceWith(f)});const cur=document.createElement("span");cur.className="cur";cur.setAttribute("aria-hidden","true");const reduce=false;if(reduce){cs.forEach(s=>s.classList.add("on"))}else{h.insertBefore(cur,cs[0]);let i=0;const tick=()=>{const s=cs[i++];s.classList.add("on");s.after(cur);if(i<cs.length)setTimeout(tick,s.textContent===","?420:170);else setTimeout(()=>cur.remove(),2600)};setTimeout(tick,700)}}
 const tabs=$("tabs"),list=$("menuList");
 const show=k=>{
   tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===k));
